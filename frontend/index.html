@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>IA para la Toma de Decisiones</title>
+  <link rel="stylesheet" href="css/main.css">
+  <!-- Para modo 100% offline en la escuela, descarga chart.umd.min.js a frontend/js/chart.min.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="panel">
+    <h1>IA para la Toma de Decisiones</h1>
+    <form id="formAnalisis" class="fila">
+      <input type="file" id="archivoCsv" accept=".csv" required>
+      <input type="text" id="objetivo" value="Proyectar ventas a 6 meses y reducir costos operativos">
+      <button type="submit" id="btnAnalizar">Analizar con IA Local</button>
+    </form>
+    <p id="estado"></p>
+  </div>
+
+  <div class="panel">
+    <h2>Resumen Ejecutivo</h2>
+    <p id="resumen">Sube un CSV para comenzar el análisis.</p>
+    <canvas id="graficoEscenarios"></canvas>
+  </div>
+
+  <div class="panel">
+    <h2>Escenarios Proyectados</h2>
+    <div id="listaEscenarios" class="grid"></div>
+  </div>
+
+  <div class="panel">
+    <h2>Recomendaciones Estratégicas</h2>
+    <div id="listaRecomendaciones" class="grid"></div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
