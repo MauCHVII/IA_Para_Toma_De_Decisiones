@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reportes · Flori d'amore</title>
+  <link rel="stylesheet" href="../css/main.css">
+</head>
+<body>
+  <header class="barra">
+    <strong>Flori d'amore</strong>
+    <nav><a href="../index.html">Inicio</a><a href="analisis.html">Inventario FEFO</a><a href="escenarios.html">Escenarios</a><a href="recomendaciones.html">Recomendaciones</a><a href="reportes.html" class=activo>Reportes</a></nav>
+  </header>
+  <main data-pagina="reportes">
+    <h1>Reportes</h1>
+    <p id="sinDatos" class="panel" hidden>Aún no hay datos. <a href="../index.html">Carga un CSV en Inicio</a>.</p>
+    <div id="contenido" hidden>
+      <div class="panel fila no-print">
+        <button id="exportar" type="button">Descargar CSV</button>
+        <button id="imprimir" type="button">Imprimir o guardar PDF</button>
+      </div>
+      <div id="kpis" class="grid"></div>
+      <section class="panel tabla"><h2>Mayor costo en riesgo de merma</h2><table id="tablaRiesgo"></table></section>
+      <section class="panel tabla"><h2>Compra sugerida</h2><table id="tablaCompra"></table></section>
+      <section class="panel tabla"><h2>Margen más bajo</h2><table id="tablaMargen"></table></section>
+      <p class="nota">OTIF y rutas: sin datos. El CSV no incluye pedidos ni entregas.</p>
+    </div>
+  </main>
+  <script type="module" src="../js/main.js"></script>
+</body>
+</html>
