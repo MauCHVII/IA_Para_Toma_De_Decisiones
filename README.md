@@ -1,169 +1,130 @@
-# Flori d'amore - IA para toma de decisiones
+# Flori d'amore
 
-Aplicación web para apoyar la gestión de inventario y las decisiones comerciales de una florería mayorista. Permite cargar un archivo CSV, analizar ventas y existencias, calcular indicadores FEFO, proyectar escenarios a seis meses y obtener recomendaciones mediante un modelo de IA ejecutado localmente con Ollama.
+Aplicación para revisar las ventas y el inventario de una florería mayorista. Carga un archivo CSV para ver el estado de los productos, calcular indicadores y revisar posibles escenarios y recomendaciones.
 
-Todo el procesamiento puede realizarse sin enviar los datos a servicios externos.
+El análisis y las recomendaciones se hacen localmente. Los archivos CSV no se guardan en el servidor.
 
-## Funciones
+## Qué incluye
 
-- Clasificación de lotes según su vida útil y fecha de entrada.
-- Identificación de lotes vencidos, urgentes, reordenables, con sobrestock o en estado OK.
-- Cálculo de demanda diaria, punto de reorden y compra sugerida.
-- Cálculo de ingreso, utilidad, margen y costo en riesgo de merma.
-- Panel de inventario FEFO con filtros por estado y búsqueda.
-- Proyección optimista, pesimista y base para los siguientes seis meses.
-- Recomendaciones generadas por el modelo local de Ollama.
-- Exportación de reportes a CSV e impresión o generación de PDF desde el navegador.
-
-## Tecnologías
-
-- Frontend: HTML, CSS y JavaScript sin framework.
-- Backend: Python, FastAPI y Pandas.
-- Inteligencia artificial: Ollama con el modelo `qwen3.5:4b`.
-- Gráficas: Chart.js incluido localmente.
+- Clasificación del inventario por fecha de vencimiento y entrada (FEFO).
+- Avisos de productos vencidos, próximos a vencer, con poco stock, con exceso o en buen estado.
+- Cálculo de demanda diaria, punto de reorden y cantidad sugerida para comprar.
+- Indicadores de ingresos, utilidad, margen y costo en riesgo de merma.
+- Panel de inventario con búsqueda y filtros.
+- Proyecciones optimistas, pesimistas y base para seis meses.
+- Recomendaciones generadas con Ollama en el equipo.
+- Exportación de reportes a CSV e impresión o guardado en PDF desde el navegador.
 
 ## Requisitos
 
 - Windows.
-- Python 3.10 o superior.
-- Ollama instalado.
-- Dependencias de Python indicadas en `backend/requirements.txt`.
+- Python 3.10 o posterior.
+- Ollama.
 
-## Instalación
+Las dependencias de Python están en `backend\requirements.txt`.
 
-1. Abre una terminal en la carpeta del proyecto.
+## Instalación e inicio
 
-2. Instala las dependencias de Python:
+Abre una terminal en la carpeta del proyecto e instala las dependencias:
 
 ```bat
 py -m pip install -r backend\requirements.txt
 ```
 
-3. Asegúrate de que el modelo de Ollama esté disponible. Si no está instalado, ejecuta:
+Si el modelo no está instalado, ejecuta:
 
 ```bat
 ollama pull qwen3.5:4b
 ```
 
-Si Ollama ya usa una instalación existente, el archivo `run.bat` configura `OLLAMA_MODELS` con la carpeta `models` incluida en este proyecto.
-
-## Inicio rápido
-
-Desde la carpeta principal del proyecto, ejecuta:
+Después inicia la aplicación con:
 
 ```bat
 run.bat
 ```
 
-El archivo inicia:
+Se abrirá en el navegador. El archivo inicia Ollama, el backend en `http://127.0.0.1:8000` y la página en `http://127.0.0.1:5500`. También configura Ollama para usar la carpeta `models` del proyecto.
 
-- Ollama en el puerto `11434`.
-- La API de FastAPI en `http://127.0.0.1:8000`.
-- El servidor web en `http://127.0.0.1:5500`.
+## Inicio manual
 
-También abre automáticamente la aplicación en el navegador.
+Si prefieres iniciar cada parte por separado, abre tres terminales desde la carpeta del proyecto.
 
-## Ejecución manual
-
-En una primera terminal, inicia Ollama:
+En la primera, inicia Ollama:
 
 ```bat
 set OLLAMA_MODELS=%cd%\models
 ollama serve
 ```
 
-En una segunda terminal, inicia el backend:
+En la segunda, inicia el backend:
 
 ```bat
 cd backend
 py -m uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```
 
-En una tercera terminal, inicia el frontend:
+En la tercera, inicia la página:
 
 ```bat
 cd frontend
 py -m http.server 5500 --bind 127.0.0.1
 ```
 
-Después abre `http://127.0.0.1:5500/index.html`.
+Luego abre `http://127.0.0.1:5500/index.html`.
 
-## Preparación del CSV
+## Archivo CSV
 
-El archivo debe utilizar UTF-8 o CP1252 y contener estas columnas obligatorias:
+El archivo debe estar en formato UTF-8 o CP1252 e incluir estas columnas:
 
-| Columna | Descripción |
+| Columna | Para qué se usa |
 |---|---|
 | `codigo` | Código del producto o lote |
-| `descripcion` | Nombre o descripción del producto |
-| `fecha_entrada` | Fecha de entrada en formato `AAAA-MM-DD` |
+| `descripcion` | Nombre o descripción |
+| `fecha_entrada` | Fecha de entrada (`AAAA-MM-DD`) |
 | `fecha_salida` | Fecha de salida o registro |
-| `costo_compra_unitario` | Costo unitario de compra |
-| `cantidad_inicial` | Cantidad disponible al inicio |
+| `costo_compra_unitario` | Costo de compra por unidad |
+| `cantidad_inicial` | Cantidad inicial |
 | `cantidad_entrada` | Cantidad recibida |
-| `precio_venta_unitario` | Precio unitario de venta |
+| `precio_venta_unitario` | Precio de venta por unidad |
 | `cantidad_salida` | Cantidad vendida |
 | `stock_actual` | Existencia actual |
 
-Las cantidades y costos deben ser números no negativos. La aplicación conserva la estructura completa de los cálculos, pero no guarda el archivo CSV en una carpeta del servidor.
+Las cantidades y los costos deben ser números iguales o mayores que cero. Hay archivos de ejemplo en `data\samples`. Las columnas adicionales no afectan el análisis básico.
 
-Hay dos ejemplos disponibles:
+## Uso
 
-- `data\samples\flori_damore_maestro_ia.csv`
-- `data\samples\ventas_ejemplo.csv`
+1. Carga el CSV desde la pantalla **Inicio** y elige una fecha de corte.
+2. Si hace falta, cambia el lead time y los días de seguridad.
+3. Revisa los indicadores y el inventario.
+4. Consulta los escenarios y las recomendaciones.
+5. Exporta el reporte o imprímelo desde el navegador.
 
-Los datos de inventario se cargan desde la pantalla **Inicio**. Las columnas adicionales no obligatorias no afectan el análisis básico.
+Los datos se guardan en el almacenamiento local del navegador hasta que se cambien o se borren.
 
-## Uso de la aplicación
+## API
 
-1. Carga el CSV y selecciona la fecha de corte.
-2. Ajusta el lead time y los días de seguridad si lo necesitas.
-3. Revisa los indicadores y la clasificación FEFO.
-4. Consulta las proyecciones de escenarios a seis meses.
-5. Solicita recomendaciones al modelo local.
-6. Exporta el reporte en CSV o usa la opción de impresión del navegador.
+La documentación de FastAPI está disponible en `http://127.0.0.1:8000/docs` mientras el backend esté activo.
 
-Los datos se conservan en el navegador mediante almacenamiento local mientras no se cambie o limpie su contenido.
+| Método | Ruta | Uso |
+|---|---|---|
+| `GET` | `/api/salud` | Comprueba que la API esté activa |
+| `POST` | `/api/analizar` | Analiza un CSV |
+| `POST` | `/api/escenarios` | Genera escenarios a seis meses |
+| `POST` | `/api/ia` | Pide recomendaciones a Ollama |
 
-## Endpoints principales
+## Si algo no funciona
 
-Método | Ruta              | Descripción 
-`GET`  | `/api/salud`      | Comprueba que la API esté activa
-`POST` | `/api/analizar`   | Analiza el archivo CSV
-`POST` | `/api/escenarios` | Genera escenarios a seis meses
-`POST` | `/api/ia`         | Solicita recomendaciones al modelo local
-La documentación interactiva de FastAPI está disponible en `http://127.0.0.1:8000/docs` mientras el backend esté en ejecución.
+**Ollama no responde:** comprueba que esté instalado y ejecuta `ollama serve`. Puedes revisar los modelos con `ollama list`. La primera ejecución puede tardar, especialmente si el equipo usa CPU.
 
-## Solución de problemas
+**El backend no inicia:** instala las dependencias con el comando de arriba y revisa que el puerto `8000` esté libre.
 
-### Ollama no responde
+**La página no abre:** comprueba que el puerto `5500` esté libre e inicia de nuevo `run.bat`. Abre `http://127.0.0.1:5500/index.html`; no abras el archivo HTML directamente.
 
-- Ejecuta `ollama serve`.
-- Confirma que `OLLAMA_MODELS` apunta a la carpeta `models` del proyecto si deseas reutilizar sus modelos.
-- Verifica que el modelo esté instalado con `ollama list`.
-- La primera ejecución o el uso en CPU puede tardar varios minutos.
+**El CSV da error:** revisa que tenga las columnas indicadas, que las fechas usen el formato `AAAA-MM-DD` y que las cantidades y costos no estén vacíos, sean numéricos y no sean negativos.
 
-### El backend no inicia
+## Consideraciones
 
-- Instala las dependencias con `py -m pip install -r backend\requirements.txt`.
-- Confirma que el puerto `8000` no esté ocupado.
-- Ejecuta el servidor desde la carpeta `backend`.
-
-### El frontend no carga
-
-- Confirma que el servidor está activo en `http://127.0.0.1:5500`.
-- Ejecuta `run.bat` nuevamente para reiniciar el servidor web.
-- Usa `http://127.0.0.1:5500/index.html`; no abras el archivo HTML directamente con `file://`.
-
-### El CSV es rechazado
-
-- Verifica las columnas obligatorias.
-- Usa fechas con el formato `AAAA-MM-DD`.
-- No uses valores vacíos, negativos ni textos en las columnas numéricas.
-
-## Limitaciones
-
-- Las vidas útiles son supuestos definidos por tipo de flor y pueden requerir validación operativa.
-- La proyección es una simulación basada en el periodo registrado; no reemplaza un pronóstico estadístico.
-- Las recomendaciones deben ser revisadas por personal responsable antes de utilizarlas.
-- OTIF y rutas no se calculan porque el formato CSV no incluye pedidos ni entregas.
+- La vida útil se estima según el tipo de flor; conviene revisar esos valores con el equipo de la florería.
+- Las proyecciones usan los datos del periodo cargado y son una referencia, no un pronóstico estadístico.
+- Revisa las recomendaciones antes de tomar decisiones.
+- No se calculan OTIF ni rutas porque el CSV no incluye datos de pedidos y entregas.
