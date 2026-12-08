@@ -1,0 +1,10 @@
+:root {
+  --fondo: #fff7f1; --superficie: #fff; --texto: #3d2a24; --suave: #7a6560;
+  --borde: #f0dcd6;
+  --marca: #c2456f; --marca-oscura: #a33559; --marca-clara: #e86a93;
+  --rosa: #fbcfdc; --lavanda: #e6d9f2; --verde: #5f8a4b;
+  --alerta: #fff1cf;
+  --sombra: 0 8px 24px rgba(194, 69, 111, .12), 0 1px 3px rgba(61, 42, 36, .06);
+  --fuente-titulo: "Fredoka", "Trebuchet MS", system-ui, sans-serif;
+  --fuente: "Nunito", "Segoe UI", system-ui, sans-serif;
+}

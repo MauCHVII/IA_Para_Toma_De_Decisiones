@@ -1,0 +1,25 @@
+body { margin: 0; min-height: 100vh; background: radial-gradient(900px 500px at 0% 0%, #ffe3ec 0, transparent 70%), radial-gradient(800px 500px at 100% 10%, #ece1f8 0, transparent 70%), var(--fondo); color: var(--texto); font: 16px/1.55 var(--fuente); }
+h1, h2 { font-family: var(--fuente-titulo); font-weight: 600; line-height: 1.2; }
+h1 { font-size: 2.3rem; margin: 32px 0 24px; color: var(--marca-oscura); }
+h1::after { content: ""; display: block; width: 110px; margin-top: 8px; border-top: 3px dashed var(--marca-clara); }
+h2 { font-size: 1.2rem; margin: 0 0 12px; }
+main { max-width: 1100px; margin: 0 auto; padding: 8px 20px 48px; }
+a { color: var(--marca-oscura); }
+
+.barra { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: clamp(18px, 3vw, 40px); padding: 10px clamp(16px, 3vw, 40px); background: linear-gradient(to right, var(--rosa), var(--lavanda)); color: var(--texto); margin-bottom: 14px; filter: drop-shadow(0 4px 6px rgba(194, 69, 111, .18)); }
+/* Borde festoneado: repite el contorno ondulado del logo */
+.barra::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 10px; background: linear-gradient(to right, var(--rosa), var(--lavanda)); -webkit-mask: radial-gradient(circle at 10px 0, #000 9px, transparent 10px) 0 0 / 20px 10px repeat-x; mask: radial-gradient(circle at 10px 0, #000 9px, transparent 10px) 0 0 / 20px 10px repeat-x; }
+.barra .logo { display: block; filter: drop-shadow(0 3px 5px rgba(61, 42, 36, .25)); flex: 0 0 72px; width: 72px; height: 72px; object-fit: contain; }
+.barra nav { display: flex; flex: 1; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 6px; }
+.barra a { color: var(--texto); text-decoration: none; font-weight: 600; padding: 6px 14px; border-radius: 99px; }
+.barra a:hover { background: rgba(255, 255, 255, .7); }
+.barra a.activo { background: linear-gradient(135deg, var(--marca-clara), var(--marca)); color: #fff; box-shadow: 0 4px 10px rgba(194, 69, 111, .4); }
+.barra a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid var(--lavanda); outline-offset: 2px; box-shadow: 0 0 0 1px var(--marca); }
+@media (max-width: 700px) {
+  .barra { justify-content: center; gap: 10px; }
+  .barra .logo { flex-basis: 60px; width: 60px; height: 60px; }
+  .barra nav { flex: 1 1 100%; justify-content: center; }
+  h1 { font-size: 1.6rem; }
+}
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 18px; }
+.fila { display: flex; flex-wrap: wrap; gap: 14px; align-items: end; }
